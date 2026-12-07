@@ -155,6 +155,14 @@ main{padding-bottom:90px}
 .lifeline>div{display:flex;flex-direction:column;align-items:center;text-align:center;flex:none;width:96px}
 .lifeline b{font-size:14px;line-height:1.2}.lifeline small{color:var(--muted);font-size:12px}
 .lifeline .bar{flex:1;height:10px;border-radius:99px;background:linear-gradient(90deg,#2cc9b8,#ff7eb6);position:relative}
+.task{background:#eafaf6;border:2px solid #b9ebe5}
+.task ol{margin:6px 0;padding-left:22px}.task li{margin:4px 0}
+.viber{display:flex;gap:10px;align-items:center;background:#f3ecff;border:2px solid #d9cdfc;border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:800;color:#5b3fd1}
+.party{background:linear-gradient(180deg,#fff,#fff1f1);border:2px solid #f4c7c7;text-align:center}
+.party h2{font-size:24px}
+.pmsg{font-size:19px;font-weight:800;color:#c62828;margin:6px 0 12px;text-wrap:balance}
+#scene{width:100%;aspect-ratio:96/60;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:14px;display:block;background:#1b2350}
+.mbtn{margin-top:12px;background:#c62828;min-height:48px;font-size:18px}
 .lifeline .bar i{position:absolute;left:50%;top:-24px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:800;font-size:13px;color:#ff3d8b}
 </style>
 </head>
@@ -187,7 +195,7 @@ const DAYS = [
   {id:"fri", name:"П'ятниця",  short:"Пт", subj:["math","ukr","eng","yds"]}
 ];
 /* Понеділок кожного тижня (рік, місяць 1–12, день) */
-const WEEK_START = { 1:[2026,11,23], 2:[2026,12,7] };
+const WEEK_START = { 1:[2026,11,23], 2:[2026,12,7], 3:[2026,12,14], 4:[2026,12,21] };
 const MONTHS = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
 function dayDate(w,i){ const s=WEEK_START[w]; if(!s) return null; const d=new Date(s[0],s[1]-1,s[2]+i); return d; }
 function fmt(d){ return d.getDate()+" "+MONTHS[d.getMonth()]; }
@@ -984,7 +992,60 @@ const LESSONS = {
   hw:`<b>Підручник, с. 106, вправа 8.</b> Спиши словосполучення і визнач відмінок іменників:<br>
   <i>упіймав щуку, ішов стежкою, мандрував річкою, летять до гнізда, висить на стіні, світить із-за полиці, зустрівся з другом, сиджу на дивані, зайшов у кімнату, книга для вчительки, прочитали про динозавра, сховався під ліжко, подарунок діда, даю коту.</i><br>
   Зразок: <i>Упіймав (кого?) щуку — Зн. в.</i><br>Підказка — таблиця відмінків у «Пригадаймо». Потім перевір себе тут 👇`
-}
+},
+
+"2-tue-ukr":{
+  topic:"Розвиток мовлення. Текст-розповідь",
+  src:"Підручник: с. 107",
+  summary:"Сьогодні ти — письменниця! Склади історію, яка трапилася з хлопчиком або дівчинкою на дні народження. Спочатку — чернетка із семи рядків, а потім — справжня розповідь.",
+  task:`<ol>
+   <li>Склади в зошиті <b>чернетку із семи рядків</b> (схема — у «Пригадаймо» вгорі): у 1-му рядку — 1 слово, у 2-му — 2 слова… у 7-му — 7 слів.</li>
+   <li>За чернеткою <b>напиши історію</b> в зошиті. Не забудь про зачин, основну частину і кінцівку. Придумай назву!</li>
+   <li>Перечитай: чи всі речення починаються з великої букви і закінчуються крапкою?</li>
+  </ol>
+  <div class="viber">📸 Сфотографуй свою розповідь і надішли фото вчительці у Viber.</div>`,
+  theory:`<p><b>Текст-розповідь</b> розповідає про події <b>по порядку</b>: що було спочатку, що потім і чим усе закінчилося.</p>
+  <table>
+   <tr><th>Частина</th><th>Що в ній</th></tr>
+   <tr><td><b>Зачин</b></td><td>хто герой, де і коли все відбувається</td></tr>
+   <tr><td><b>Основна частина</b></td><td>що сталося і як розгорталися події; тут найцікавіше місце — <b>кульмінація</b></td></tr>
+   <tr><td><b>Кінцівка</b></td><td>чим усе закінчилося</td></tr>
+  </table>
+  <p><b>Чернетка «сходинками» — 7 рядків</b></p>
+  <table>
+   <tr><th>Рядок</th><th>Слів</th><th>Що написати</th></tr>
+   <tr><td>1</td><td>1</td><td>ім'я героя</td></tr>
+   <tr><td>2</td><td>2</td><td>який він / яка вона</td></tr>
+   <tr><td>3</td><td>3</td><td>місце події</td></tr>
+   <tr><td>4</td><td>4</td><td>з чого все почалося</td></tr>
+   <tr><td>5</td><td>5</td><td>як розгорталися події</td></tr>
+   <tr><td>6</td><td>6</td><td>що було далі</td></tr>
+   <tr><td>7</td><td>7</td><td>чим усе закінчилося</td></tr>
+  </table>
+  <p><b>Приклад чернетки з підручника:</b><br>
+  1) Поліна.<br>2) Чемна, весела.<br>3) Дім, кімната, коридор.<br>4) Величезний ведмідь, здивування, цуценя.<br>5) Святкування, торт, подарунки, зникло цуценя.<br>6) Несподівано, дзявкає, не знаходимо, густа шерсть, розпач.<br>7) Ведмідь повзе, перелякались, сміливість, знайшли, радість, подружилися.</p>
+  <p>💡 Можна взяти цю чернетку, а можна придумати <b>свою</b> історію — так буде ще цікавіше!</p>`,
+  ex:[
+    {type:"select", q:"Скільки слів у кожному рядку чернетки?",
+     hint:"Чернетка — як сходинки: у першому рядку 1 слово, і кожен наступний рядок на одне слово довший.",
+     items:[["Ім'я героя —",["1","2","3","4","5","6","7"],0,"сл."],["Який він / яка вона —",["1","2","3","4","5","6","7"],1,"сл."],["Місце події —",["1","2","3","4","5","6","7"],2,"сл."],["З чого все почалося —",["1","2","3","4","5","6","7"],3,"сл."],["Чим усе закінчилося —",["1","2","3","4","5","6","7"],6,"сл."]]},
+    {type:"choice", q:"Яка частина розповіді відповідає на питання «Чим усе закінчилося?»",
+     options:["Зачин","Основна частина","Кінцівка"], answer:2},
+    {type:"choice", q:"Де найцікавіше, найнапруженіше місце історії — кульмінація?",
+     hint:"Кульмінація — коли події розгортаються і стає найцікавіше. Подивись у таблицю в «Пригадаймо».",
+     options:["У зачині","В основній частині","У кінцівці"], answer:1},
+    {type:"tf", q:"У тексті-розповіді речення можна переставляти як завгодно — порядок подій не важливий.",
+     hint:"Розповідь — це події по порядку: спочатку, потім, нарешті.", answer:false},
+    {type:"select", q:"Розстав події історії по порядку (1, 2, 3, 4).",
+     hint:"Що буває спочатку на дні народження? А що — найнесподіваніше? І чим добре закінчити?",
+     items:[["Гості їли торт, а Поліна розгортала подарунки.",["1","2","3","4"],1],["Цуценя знайшлося під величезним плюшевим ведмедем — і всі засміялися.",["1","2","3","4"],3],["Зранку Поліна прокинулася і згадала: сьогодні її день народження!",["1","2","3","4"],0],["Раптом хтось помітив: зникло цуценя!",["1","2","3","4"],2]]}
+  ],
+  hw:"Окремого домашнього немає 🙂 Головне сьогодні — твоя розповідь у зошиті. А ввечері розкажи свою історію рідним!"
+},
+
+"2-tue-math":{party:true, topic:"🎅 Свято до Дня Святого Миколая", ex:[]},
+"2-tue-eng": {party:true, topic:"🎅 Свято до Дня Святого Миколая", ex:[]},
+"2-tue-yds": {party:true, topic:"🎅 Свято до Дня Святого Миколая", ex:[]}
 };
 
 /* ================= ЗБЕРЕЖЕННЯ ПРОГРЕСУ ================= */
@@ -1259,6 +1320,7 @@ addEventListener("scroll",()=>{ const u=document.getElementById("topBtn"); if(u)
 
 /* ================= МАРШРУТИ (#w1, #w1-mon, #w1-mon-math) ================= */
 function route(){
+  stopParty();
   const h=location.hash.slice(1);
   updateBar(); setHome(h);
   if(h==="avatar") return avatarPage();
@@ -1344,6 +1406,7 @@ function lesson(w,did,s){
   const d=DAYS.find(x=>x.id===did), S=SUBJ[s], key=`${w}-${did}-${s}`, L=LESSONS[key];
   let html=`<div class="crumbs"><a href="#">🏠</a> › <a href="#w${w}">Тиждень ${w}</a> › <a href="#w${w}-${did}">${d?d.name:""}</a> › ${S?S.name:""}</div>`;
   if(!L||!S){ $app.innerHTML=html+`<div class="card"><h2>Урок ще готується 🛠️</h2><p>Зазирни трохи пізніше!</p></div>`; return; }
+  if(L.party) return party(w,did,s,html);
   const r=rec(key);
   html+=lessonNav(w,did,s,true);
   if(L.intro) html+=`<div class="card intro">${L.intro}</div>`;
@@ -1351,6 +1414,7 @@ function lesson(w,did,s){
     <h2>${L.topic}</h2>${L.src?`<div class="src">📘 ${L.src}</div>`:""}<p>${L.summary}</p>
     <div class="theory"><b>📖 Пригадаймо</b>${L.theory}</div></div>`;
   if(L.test) html+=`<div class="card test"><h3>📝 Діагностувальна робота</h3><p>${L.test}</p></div>`;
+  if(L.task) html+=`<div class="card task"><h3>✍️ Головне завдання — у зошиті</h3>${L.task}</div>`;
   let first=true;
   if(mainEx(L).length){
     html+=`<div class="card"><h3>✏️ ${L.test?"Тренування":"Вправи"}</h3>`;
@@ -1441,6 +1505,7 @@ function report(){
   const lines=["Звіт Поліни 📚"];
   WEEKS.forEach(w=>DAYS.forEach(d=>d.subj.forEach(s=>{
     const k=`${w}-${d.id}-${s}`, L=LESSONS[k], r=store[k]; if(!L||!r) return;
+    if(L.party){ if(r.done) lines.push(`Тиждень ${w}, ${d.name} — ${SUBJ[s].name}: ${L.topic} · потанцювала 💃`); return; }
     const idx=L.ex.map((e,i)=>e.hw?-1:i).filter(i=>i>=0), hwi=L.ex.map((e,i)=>e.hw?i:-1).filter(i=>i>=0);
     const solved=idx.filter(i=>r.ex[i]&&r.ex[i].ok).length;
     const first=idx.filter(i=>r.ex[i]&&r.ex[i].ok&&r.ex[i].tries===1).length;
@@ -1464,6 +1529,131 @@ function report(){
     el.style.setProperty("--d",(16+Math.random()*14)+"s"); el.style.setProperty("--dl",(-Math.random()*20)+"s");
     el.style.setProperty("--mx",((Math.random()<.5?-1:1)*(25+Math.random()*45))+"px"); el.style.setProperty("--my",((Math.random()<.5?-1:1)*(25+Math.random()*45))+"px"); c.appendChild(el);});
 })();
+/* ================= СВЯТО МИКОЛАЯ ================= */
+let ANIM=0, AC=null, MT=0, musicOn=false;
+function party(w,did,s,crumbs){
+  const keys=DAYS.find(x=>x.id===did).subj.map(x=>`${w}-${did}-${x}`).filter(k=>LESSONS[k]&&LESSONS[k].party);
+  const done=keys.every(k=>store[k]&&store[k].done);
+  $app.innerHTML=crumbs+lessonNav(w,did,s,true)+`<div class="card party">
+    <span class="badge" style="background:#c62828">🎅 Свято</span>
+    <h2>З Днем Святого Миколая! 🎄</h2>
+    <p class="pmsg">Твої однокласники сьогодні мають свято до Дня Святого Миколая — тому й ти потанцюй! 💃</p>
+    <canvas id="scene" width="96" height="60"></canvas>
+    <button class="btn mbtn" id="mbtn">🎵 Увімкнути музику</button>
+    <p class="note">Увімкни музику і танцюй разом зі своїм песиком та Святим Миколаєм! Сьогодні замість математики, англійської та «Я досліджую світ» — свято.</p>
+  </div>
+  <button class="btn done-btn" id="pdone" style="background:${done?"var(--ok)":"#c62828"}">${done?"✅ Я потанцювала!":"Я потанцювала! 💃"}</button>`+lessonNav(w,did,s,false);
+  document.getElementById("mbtn").onclick=toggleMusic;
+  document.getElementById("pdone").onclick=()=>{
+    const before=starsEarned();
+    keys.forEach(k=>{const r=rec(k); r.done=true; r.date=new Date().toLocaleDateString("uk-UA");});
+    save(); toast("Чудовий танець! 🎉"); award(before);
+    const b=document.getElementById("pdone"); b.style.background="var(--ok)"; b.textContent="✅ Я потанцювала!";
+  };
+  startScene();
+}
+function stopParty(){ if(ANIM) cancelAnimationFrame(ANIM); ANIM=0; stopMusic(); }
+
+function startScene(){
+  const cv=document.getElementById("scene"); if(!cv) return;
+  const g=cv.getContext("2d"), W=96, H=60;
+  const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+  const flakes=Array.from({length:36},()=>({x:Math.random()*W,y:Math.random()*H,v:.06+Math.random()*.12,d:Math.random()*6}));
+  const stars=Array.from({length:14},()=>({x:Math.random()*W|0,y:Math.random()*20|0,p:Math.random()*6}));
+  const notes=[];
+  const SK="#f2c7a5", RD="#c62828", GD="#f1c232", WH="#fafafa";
+  /* песик — того ж кольору й у тому ж вбранні, що в аватарі Поліни */
+  const wr=wearing();
+  const DC={dog_golden:["#e8c170","#c99a45","#f6e2b0"],dog_ginger:["#d9893f","#a85d22","#f2c79a"],dog_white:["#ffffff","#d9c6b6","#ffffff"],dog_brown:["#8a5a36","#5e3a20","#c49a76"],dog_black:["#3a3036","#241c20","#7a6a70"],dog_spot:["#ffffff","#5e3a20","#ffffff"]}[wr.dog]||["#e8c170","#c99a45","#f6e2b0"];
+  function nicholas(n,y,f){
+    R(n-2,y-1,1,33,"#c9a227"); R(n-1,y-2,2,1,"#c9a227"); R(n+1,y-1,1,2,"#c9a227");
+    R(n+2,y+12,10,1,RD); R(n+1,y+13,12,17,RD); R(n+1,y+29,12,1,"#8e1b1b");
+    R(n+6,y+13,2,16,GD);
+    R(n+2,y+16,10,2,WH); R(n+4,y+16,1,2,"#333"); R(n+9,y+16,1,2,"#333");
+    R(n+3,y+30,3,2,"#5d4037"); R(n+8,y+30,3,2,"#5d4037");
+    R(n-1,y+14,2,5,RD); R(n-3,y+17,2,2,SK);
+    if(f%2){ R(n+13,y+8,2,6,RD); R(n+13,y+6,2,2,SK); } else { R(n+13,y+13,4,2,RD); R(n+17,y+12,2,2,SK); }
+    R(n+4,y+7,6,5,SK); R(n+5,y+8,1,1,"#222"); R(n+8,y+8,1,1,"#222");
+    R(n+3,y+10,1,4,WH); R(n+10,y+10,1,4,WH); R(n+4,y+11,6,4,WH); R(n+5,y+15,4,2,WH); R(n+6,y+17,2,1,WH);
+    R(n+5,y+10,4,1,WH); R(n+4,y+10,1,1,"#ef9a9a"); R(n+9,y+10,1,1,"#ef9a9a"); R(n+6,y+12,2,1,"#c0504d");
+    R(n+3,y+1,8,6,WH); R(n+4,y,6,1,WH); R(n+5,y-1,4,1,WH); R(n+6,y-2,2,1,WH);
+    R(n+3,y+6,8,1,GD); R(n+6,y,2,5,GD); R(n+5,y+2,4,1,GD);
+  }
+  function dog(x,y,f){
+    const [T,D,C]=DC, sw=wr.dogwear==="dw_sweater";
+    if(f%2) R(x+12,y+12,1,4,T),R(x+13,y+11,1,2,T); else R(x+12,y+16,4,1,T),R(x+15,y+15,1,1,T);
+    const lu=f===1?2:0, ru=f===3?2:0;
+    R(x+3,y+20-lu,3,3,T); R(x+3,y+22-lu,3,1,C); R(x+8,y+20-ru,3,3,T); R(x+8,y+22-ru,3,1,C);
+    R(x+2,y+11,10,10,T); R(x+4,y+13,6,7,C);
+    if(wr.dog==="dog_spot"){ R(x+3,y+12,2,2,D); R(x+9,y+16,2,2,D); }
+    if(sw){ R(x+2,y+11,10,7,"#2cc9b8"); R(x+2,y+13,10,1,"#fff"); R(x+2,y+16,10,1,"#ff7eb6"); }
+    if(f%2===0){ R(x-1,y+4,2,8,T); R(x+13,y+4,2,8,T); R(x-1,y+3,2,1,C); R(x+13,y+3,2,1,C); }
+    else { R(x,y+12,2,4,T); R(x+12,y+12,2,4,T); R(x,y+16,2,1,C); R(x+12,y+16,2,1,C); }
+    R(x+1,y,12,10,T); R(x+2,y-1,10,1,T);
+    if(wr.dog==="dog_spot") R(x+8,y,3,2,D);
+    const eo=f%2?1:0; R(x-1,y+1+eo,3,7,D); R(x+12,y+1+eo,3,7,D);
+    R(x+3,y+3,2,2,"#222"); R(x+9,y+3,2,2,"#222"); R(x+3,y+3,1,1,"#fff"); R(x+9,y+3,1,1,"#fff");
+    R(x+4,y+5,6,4,C); R(x+5,y+5,4,2,"#222"); R(x+6,y+7,2,1,"#222");
+    if(f%2===0) R(x+6,y+8,2,2,"#ff7aa2");
+    if(wr.dogwear==="dw_bandana"){ R(x+2,y+10,10,1,"#ff5fa2"); R(x+4,y+11,6,1,"#ff5fa2"); R(x+6,y+12,2,1,"#ff5fa2"); }
+    else if(!sw){ R(x+2,y+10,10,1,"#e53935"); R(x+6,y+11,2,2,"#ffd54f"); }
+    if(wr.dogwear==="dw_glasses"){ R(x+2,y+2,4,4,"#2d2530"); R(x+8,y+2,4,4,"#2d2530"); R(x+3,y+3,2,2,"#7fe0d6"); R(x+9,y+3,2,2,"#7fe0d6"); R(x+6,y+3,2,1,"#2d2530"); }
+    if(wr.dogwear==="dw_bow"){ R(x+4,y-3,2,3,"#ff5fa2"); R(x+8,y-3,2,3,"#ff5fa2"); R(x+6,y-2,2,1,"#ff2e86"); }
+    if(wr.dogwear==="dw_party"){ R(x+4,y-2,6,1,"#2cc9b8"); R(x+5,y-4,4,2,"#2cc9b8"); R(x+5,y-3,4,1,"#ff7eb6"); R(x+6,y-6,2,2,"#2cc9b8"); R(x+6,y-7,2,1,"#ff5fa2"); }
+    if(wr.dogwear==="dw_crown"){ R(x+3,y-3,8,2,"#ffd34d"); R(x+3,y-5,1,2,"#ffd34d"); R(x+6,y-6,2,3,"#ffd34d"); R(x+10,y-5,1,2,"#ffd34d"); R(x+6,y-3,2,1,"#ff5fa2"); }
+  }
+  function tree(cx,top,t){
+    [[top,7,0],[top+6,8,2],[top+12,9,4]].forEach(([y0,h,k])=>{ for(let i=0;i<h;i++){ const w=1+2*i+k; R(cx-(w>>1),y0+i,w,1,i%3?"#2e7d32":"#388e3c"); } });
+    R(cx-1,top+21,3,3,"#6d4c41"); R(cx,top-1,1,1,"#ffeb3b"); R(cx-1,top,3,1,"#ffeb3b");
+    const cols=["#ff5252","#ffd740","#40c4ff","#e040fb"];
+    [[cx-2,top+5],[cx+2,top+9],[cx-4,top+12],[cx+3,top+15],[cx-1,top+18],[cx+5,top+19]].forEach((p,i)=>R(p[0],p[1],1,1,cols[(i+Math.floor(t/400))%4]));
+  }
+  function draw(t){
+    const step=musicOn?260:420, f=Math.floor(t/step)%4, f2=Math.floor(t/(step*2))%2;
+    R(0,0,W,20,"#1b2350"); R(0,20,W,14,"#243066"); R(0,34,W,16,"#2e3b7a");
+    stars.forEach(s=>R(s.x,s.y,1,1,Math.sin(t/400+s.p)>0?"#fff":"#6f78b0"));
+    R(81,4,5,8,"#fff6c8"); R(80,5,7,6,"#fff6c8"); R(83,3,5,8,"#1b2350");
+    tree(88,26,t);
+    R(0,50,W,10,"#eef4ff"); R(0,50,W,1,"#cfe0ff"); R(20,49,10,1,"#eef4ff"); R(55,49,14,1,"#eef4ff");
+    R(38,44,7,6,"#e53935"); R(41,44,1,6,"#ffd54f"); R(38,46,7,1,"#ffd54f"); R(40,43,1,1,"#ffd54f"); R(42,43,1,1,"#ffd54f");
+    R(46,46,6,4,"#43a047"); R(48,46,1,4,"#fff"); R(46,47,6,1,"#fff"); R(52,47,4,3,"#8e24aa"); R(53,47,1,3,"#ffd54f");
+    nicholas(16,18-(f2?1:0),f2);
+    const dx=62+[0,2,0,-2][f], dy=27-[0,2,0,2][f];
+    dog(dx,dy,f);
+    if(musicOn && Math.random()<.03) notes.push({x:dx+6+(Math.random()*16-8),y:dy-6,c:["#ffd740","#ff80ab","#80d8ff"][Math.random()*3|0]});
+    for(let i=notes.length-1;i>=0;i--){ const n=notes[i]; n.y-=.15; if(n.y<2){notes.splice(i,1);continue;} R(n.x,n.y+2,2,2,n.c); R(n.x+1,n.y-1,1,3,n.c); R(n.x+2,n.y-1,1,1,n.c); }
+    flakes.forEach(s=>{ s.y+=s.v; if(s.y>H){s.y=-1;s.x=Math.random()*W;} R(s.x+Math.sin(t/900+s.d),s.y,1,1,"#fff"); });
+  }
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const loop=t=>{ draw(t); ANIM=requestAnimationFrame(loop); };
+  if(reduce) draw(0); else ANIM=requestAnimationFrame(loop);
+}
+
+/* «Jingle Bells» (мелодія 1857 р.) — грає сам браузер, без аудіофайлів */
+const MEL=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+ [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1],[65,1],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4]];
+const BASS=[48,48,48,48,53,48,50,43,48,48,48,48,53,48,43,48];
+function toggleMusic(){ if(musicOn) stopMusic(); else startMusic(); }
+function startMusic(){
+  try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ toast("Музика тут не вмикається 😔"); return; }
+  musicOn=true; const b=document.getElementById("mbtn"); if(b) b.textContent="⏸ Вимкнути музику";
+  const master=AC.createGain(); master.gain.value=.7; master.connect(AC.destination);
+  const nb=AC.createBuffer(1,AC.sampleRate*.2,AC.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=Math.random()*2-1;
+  const beat=60/160;
+  const tone=(m,t,d,type,v)=>{ const o=AC.createOscillator(), gn=AC.createGain(); o.type=type; o.frequency.value=440*Math.pow(2,(m-69)/12);
+    gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(v,t+.01); gn.gain.exponentialRampToValueAtTime(.001,t+d*.95); o.connect(gn); gn.connect(master); o.start(t); o.stop(t+d); };
+  const bell=(t,v)=>{ const s=AC.createBufferSource(), f=AC.createBiquadFilter(), gn=AC.createGain(); s.buffer=nb; f.type="highpass"; f.frequency.value=7000;
+    gn.gain.setValueAtTime(v,t); gn.gain.exponentialRampToValueAtTime(.001,t+.12); s.connect(f); f.connect(gn); gn.connect(master); s.start(t); s.stop(t+.15); };
+  const play=t0=>{ if(!AC) return; let t=t0;
+    MEL.forEach(([m,d])=>{ tone(m+12,t,d*beat,"square",.05); tone(m,t,d*beat,"triangle",.08); t+=d*beat; });
+    BASS.forEach((r,i)=>{ const bt=t0+i*4*beat; tone(r-12,bt,beat*1.6,"triangle",.22); tone(r-5,bt+2*beat,beat*1.6,"triangle",.18); });
+    for(let i=0;i<64;i++){ bell(t0+i*beat,.12); bell(t0+(i+.5)*beat,.05); }
+    MT=setTimeout(()=>play(t),(t-AC.currentTime-.5)*1000); };
+  if(AC.resume) AC.resume();
+  play(AC.currentTime+.1);
+}
+function stopMusic(){ musicOn=false; clearTimeout(MT); if(AC){ try{AC.close();}catch(e){} AC=null; } const b=document.getElementById("mbtn"); if(b) b.textContent="🎵 Увімкнути музику"; }
+
 route();
 </script>
 </body>
