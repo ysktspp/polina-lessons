@@ -1145,6 +1145,61 @@ const LESSONS = {
    <li>Як Марійка все розгадала і що було наступного дня.</li>
   </ol>
   <p>💡 Перекажи історію комусь удома — так легше запам'ятати!</p>`
+},
+"2-wed-eng":{
+  topic:"Claudia couldn't hear. Activity Book",
+  src:"Activity Book: с. 32–33",
+  summary:"Вчимо слова про нездужання (headache, cold…) і слова <b>could / couldn't</b> — «могла / не могла» в минулому часі. Виконай вправи в робочому зошиті, а потім перевір себе тут.",
+  theory:`<p><b>New words — нові слова</b></p>
+  <table>
+   <tr><th></th><th>Word</th><th>Транскрипція</th><th>Переклад</th></tr>
+   <tr><td>🤕</td><td><b>headache</b></td><td>[ˈhedeɪk]</td><td>головний біль</td></tr>
+   <tr><td>🤢</td><td><b>stomachache</b></td><td>[ˈstʌməkeɪk]</td><td>біль у животі</td></tr>
+   <tr><td>👂</td><td><b>earache</b></td><td>[ˈɪəreɪk]</td><td>біль у вусі</td></tr>
+   <tr><td>🗣️</td><td><b>sore throat</b></td><td>[sɔː θrəʊt]</td><td>біль у горлі</td></tr>
+   <tr><td>🤧</td><td><b>cold</b></td><td>[kəʊld]</td><td>застуда, нежить</td></tr>
+   <tr><td>😊</td><td><b>well</b></td><td>[wel]</td><td>здоровий, у порядку</td></tr>
+  </table>
+  <p>💡 Кажемо: <i>I had <b>a</b> headache. She had <b>an</b> earache</i> (перед голосним звуком — <b>an</b>). Але: <i>She <b>was</b> well.</i></p>
+  <p><b>Learn with Oscar — could / couldn't</b></p>
+  <p><b>can</b> — можу (зараз) → <b>could</b> — міг / могла (у минулому).<br><b>can't</b> — не можу (зараз) → <b>couldn't</b> — не міг / не могла (у минулому).</p>
+  <p><i>I <b>can</b> swim now. When I was two, I <b>couldn't</b> swim.</i><br><i>He had a sore throat yesterday and he <b>couldn't</b> sing.</i></p>
+  <p>💡 Після could / couldn't дієслово не змінюється: <i>she could <b>ride</b></i>, а не <s>rides</s>.</p>`,
+  ex:[
+    {type:"select", q:"1. Look, choose and write (с. 32). Що з дитиною?",
+     hint:"head — голова, stomach — живіт, ear — вухо, throat — горло.",
+     items:[["🤕 Болить голова —",["headache","earache","cold"],0],["🤢 Болить живіт —",["sore throat","stomachache","well"],1],["👂 Болить вухо —",["earache","headache","stomachache"],0],["🗣️ Болить горло —",["cold","sore throat","earache"],1],["🤧 Чхає, нежить —",["well","cold","headache"],1],["😊 Усе добре, здорова —",["well","cold","stomachache"],0]]},
+    {type:"select", q:"2. Write and circle (с. 32). Обери слово і could / couldn't.",
+     hint:"Подумай: якщо болить горло — чи можна співати? Якщо болить живіт — чи можна снідати? Слово «but» (але) підказує, що щось усе-таки вдалося.",
+     items:[["1. She had a headache yesterday and she",["could","couldn't"],1," do her homework."],
+            ["2. He had a",["cold","earache","well"],0," yesterday and he couldn't go to school."],
+            ["3. She was",["cold","well","headache"],1," yesterday and she"],["",["could","couldn't"],0," ride her bike."],
+            ["4. He had a",["sore throat","stomachache","earache"],1," yesterday and he couldn't eat his breakfast."],
+            ["5. She had an",["earache","headache","cold"],0," yesterday but she"],["",["could","couldn't"],0," do a puzzle."],
+            ["6. He had a",["stomachache","sore throat","cold"],1," yesterday and he couldn't sing."]]},
+    {type:"fill", q:"3. Read and write (с. 32). Billy had a stomachache yesterday. What could he do? What couldn't he do?",
+     hint:"✔ — could, ✘ — couldn't.",
+     lines:["go to school ✘ — He [[couldn't]] go to school.","eat his dinner ✘ — He [[couldn't]] eat his dinner.","watch TV ✔ — He [[could]] watch TV.","read books ✔ — He [[could]] read books.","play football ✘ — He [[couldn't]] play football.","phone his friends ✔ — He [[could]] phone his friends."]},
+    {type:"fill", q:"4. Write the opposite sentences (с. 33). Напиши навпаки.",
+     hint:"was ↔ wasn't, could ↔ couldn't. Приклад: It was stormy. He couldn't go out. → It wasn't stormy. He could go out.",
+     lines:["It wasn't windy. We couldn't fly our kite. → It [[was]] windy. We [[could]] fly our kite.",
+            "It was rainy. They couldn't play in the garden. → It [[wasn't]] rainy. They [[could]] play in the garden.",
+            "It was sunny. She could wash her car. → It [[wasn't]] sunny. She [[couldn't]] wash her car.",
+            "It was snowy. They could make a snowman. → It [[wasn't]] snowy. They [[couldn't]] make a snowman."]},
+    {type:"select", q:"5. Read and circle (с. 33). can / can't (зараз) чи could / couldn't (у минулому)?",
+     hint:"Шукай слова-підказки: now — зараз; yesterday, when I was a baby, when I was two — у минулому.",
+     items:[["1. I",["can","could"],0," speak English now."],
+            ["2. I",["couldn't","can't"],0," speak English when I was a baby."],
+            ["3. I had a headache yesterday and I",["can't","couldn't"],1," do my homework."],
+            ["4. I think my friends are hiding. I",["can't","couldn't"],0," see them."],
+            ["5. My mum made five sandwiches for me yesterday. I",["can't","couldn't"],1," eat them all."],
+            ["6. I",["can","could"],1," walk when I was two"],["but I",["can't","couldn't"],1," ride a bike."]]},
+    {type:"choice", q:"6. Look, match and write (с. 33). Це Джек, коли йому було чотири роки. Як правильно написати?",
+     hint:"Після could / couldn't дієслово не змінюється.",
+     options:["He couldn't rode a bike.","He couldn't ride a bike.","He can't ride a bike when he was four."], answer:1}
+  ],
+  hw:`Домашнього завдання немає 🙂<br>Вправу 6 на с. 33 виконай у зошиті за малюнками: що Джек умів (could), а що ні (couldn't), коли йому було чотири роки. І повтори нові слова з картками 👇`,
+  cards:[["🤕 headache","головний біль"],["🤢 stomachache","біль у животі"],["👂 earache","біль у вусі"],["🗣️ sore throat","біль у горлі"],["🤧 cold","застуда"],["😊 well","здоровий"],["could","міг / могла"],["couldn't","не міг / не могла"]]
 }
 };
 
