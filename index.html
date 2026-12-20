@@ -74,6 +74,12 @@ details.hint div{background:#fffbea;border:1px solid #f3e3a0;border-radius:10px;
 .test a{color:var(--accent);font-weight:800}
 .hw{background:#fff8e6;border:2px solid #f3dfa6}
 .test{background:#eef6ff;border:2px solid #c8defa}
+.exres{text-align:center;border:2px solid #c8defa;background:#f7fbff}
+.exbtn{min-height:52px;font-size:18px;padding:0 26px}
+.grade{display:flex;gap:16px;align-items:center;justify-content:center;text-align:left;margin:6px 0 10px}
+.gnum{font-size:56px;font-weight:900;color:var(--accent);line-height:1}.gnum small{font-size:22px;color:#888}
+.glev{font-size:20px;font-weight:800;margin-bottom:4px}.gnote{font-size:14px;color:#666}
+.opt:disabled{cursor:default;opacity:1}
 .done-btn{width:100%;margin-top:6px;padding:14px}
 .prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;background:var(--ok)}
@@ -1651,8 +1657,9 @@ const LESSONS = {
    ✔ <b>Завдання 6–10</b> — впиши відповідь у віконця.<br>
    ✔ <b>Завдання 11</b> — задача на рух: розв'язок запиши в зошит, а відповіді впиши сюди.<br>
    ✔ <b>Завдання 12</b> — для кмітливих 🧠<br><br>
-   Після кожного завдання натискай «Перевірити». Найважливіше — розв'язати <b>з першої спроби</b>, тож спершу перевір себе сама. Якщо помилилася — знайди помилку й виправ.`,
-  exTitle:"Завдання",
+   Виконай <b>усі</b> завдання, а потім натисни кнопку <b>«Перевірити роботу»</b> внизу. Перевірити можна лише <b>один раз</b>, тож перед цим уважно переглянь свої відповіді.<br>
+   Після перевірки ти отримаєш оцінку — і стільки ж зірочок ⭐`,
+  exTitle:"Завдання", exam:true,
   ex:[
     {type:"choice", q:"1. Скільки сантиметрів у 3 м 5 дм?",
      options:["35 см","305 см","350 см","3500 см"], answer:2},
@@ -1681,10 +1688,9 @@ const LESSONS = {
     {type:"fill", q:"11. Розв'яжи задачу. З двох міст, відстань між якими 450 км, одночасно назустріч один одному виїхали два автомобілі. Швидкість першого — 70 км/год, другого — 80 км/год. Через скільки годин вони зустрінуться? Яку відстань до зустрічі проїде кожен автомобіль?",
      lines:["Швидкість зближення: [[150]] км/год","Автомобілі зустрінуться через [[3]] год","Перший автомобіль проїде [[210]] км","Другий автомобіль проїде [[240]] км"]},
     {type:"fill", q:"12. Для кмітливих 🧠 Колоду завдовжки 6 м розпиляли на шматки по 1 м. Кожен розпил триває 2 хв. Скільки хвилин тривала вся робота?",
-     hint:"Намалюй колоду і познач, де її пиляють. Скільки розпилів потрібно, щоб вийшло 6 шматків?",
      lines:["Вся робота тривала [[10]] хв"]}
   ],
-  hw:"Сьогодні домашнього завдання немає 🙂 Після роботи натисни «Я виконала урок!» і надішли звіт учительці."
+  hw:"Сьогодні домашнього завдання немає 🙂 Після перевірки роботи надішли звіт учительці."
 }
 };
 
@@ -1704,6 +1710,7 @@ const toast=t=>{const e=document.getElementById("toast");e.textContent=t;e.class
 function starsEarned(){
   let n=0;
   for(const k in LESSONS){ const r=store[k]; if(!r) continue;
+    if(LESSONS[k].exam){ if(r.exam) n+=r.exam.grade; continue; }
     for(const i in r.ex){ const e=r.ex[i]; if(e&&e.ok) n+= e.tries===1?2:1; }
     if(r.done) n+=3;
   }
@@ -2058,23 +2065,80 @@ function lesson(w,did,s){
   let first=true;
   if(mainEx(L).length){
     html+=`<div class="card"><h3>✏️ ${L.exTitle||(L.test?"Тренування":"Вправи")}</h3>`;
-    L.ex.forEach((e,i)=>{ if(e.hw) return; html+=exBlock(e,i,first); first=false; });
+    L.ex.forEach((e,i)=>{ if(e.hw) return; html+=L.exam?examBlock(e,i,first):exBlock(e,i,first); first=false; });
     html+=`</div>`;
+    if(L.exam) html+=`<div class="card exres" id="exres">${r.exam?examResult(r.exam):`<p>Виконала всі завдання? Переглянь їх ще раз — і натискай:</p><button class="btn exbtn" onclick="submitExam()">✅ Перевірити роботу</button><div class="fb" id="exfb"></div>`}</div>`;
   }
   html+=`<div class="card hw"><h3>🏠 Домашнє завдання</h3><div>${L.hw}</div>`;
   if(L.cards) html+=`<div class="cards">${L.cards.map(c=>`<button class="fc" onclick="this.classList.toggle('flip')"><span class="f">${c[0]}</span><span class="b">${c[1]}</span></button>`).join("")}</div>`;
   first=true;
   L.ex.forEach((e,i)=>{ if(!e.hw) return; html+=exBlock(e,i,true); });
-  html+=`</div><button class="btn done-btn" style="background:${r.done?"var(--ok)":"var(--accent)"}" onclick="finish('${key}')">${r.done?"✅ Урок виконано":"Я виконала урок!"}</button>`;
+  html+=`</div>`+(L.exam?"":`<button class="btn done-btn" style="background:${r.done?"var(--ok)":"var(--accent)"}" onclick="finish('${key}')">${r.done?"✅ Урок виконано":"Я виконала урок!"}</button>`);
   html+=lessonNav(w,did,s,false);
   $app.innerHTML=html;
   window.__cur={key,L};
+  if(L.exam){ if(r.exam) paintExam(L,r); return; }
   L.ex.forEach((e,i)=>{ if(r.ex[i]&&r.ex[i].ok){ const f=document.getElementById("fb"+i); f.className="fb ok"; f.textContent="✔ Вже виконано"; } });
 }
 function exBlock(e,i,first){
   return `<div class="ex ${first?"first":""}" id="ex${i}">${renderEx(e,i)}<div class="row"><button class="btn ghost" onclick="check(${i})">Перевірити</button></div><div class="fb" id="fb${i}"></div></div>`;
 }
 
+function examBlock(e,i,first){
+  return `<div class="ex ${first?"first":""}" id="ex${i}">${renderEx(e,i)}</div>`;
+}
+/* ===== Діагностувальна робота: одна перевірка, 12-бальна оцінка ===== */
+const LEVELS=[[10,"Високий","🏆","Блискуче! Ти чудово знаєш цю тему!"],[7,"Достатній","🌟","Дуже добре! Ще трішки — і буде високий рівень!"],[4,"Середній","👍","Непогано! Переглянь завдання з червоними віконцями — і розберися в помилках."],[1,"Початковий","💪","Цю тему варто повторити. Учителька допоможе — у тебе обов'язково вийде!"]];
+function levelOf(g){ return LEVELS.find(l=>g>=l[0]); }
+function exInputs(i){ return [...document.querySelectorAll(`#ex${i} .ans`)]; }
+function readAns(e,i){
+  if(e.type==="choice"||e.type==="tf"){ const sel=document.querySelector(`#ex${i} .opt.sel`); return sel?[sel.dataset.v]:[""]; }
+  return exInputs(i).map(el=>el.tagName==="SPAN"?el.textContent:el.value);
+}
+function gradeEx(e,i,paint){
+  if(e.type==="choice"||e.type==="tf"){
+    const sel=document.querySelector(`#ex${i} .opt.sel`); if(!sel) return 0;
+    const v=+sel.dataset.v, right=e.type==="tf"?(v===1)===e.answer:v===e.answer;
+    if(paint) sel.classList.add(right?"right":"wrong"); return right?1:0;
+  }
+  const els=exInputs(i); let ok=0;
+  els.forEach(el=>{
+    let right;
+    if(el.tagName==="SELECT"){ const j=+el.id.split("_")[1]; right=el.value!==""&&+el.value===e.items[j][2]; }
+    else { const alts=el.dataset.a.split("|"); right=!!el.value&&alts.some(a=>norm(el.value,isRoman(a))===norm(a,isRoman(a))); }
+    if(paint){ el.classList.remove("right","wrong"); el.classList.add(right?"right":"wrong"); }
+    if(right) ok++;
+  });
+  return els.length?ok/els.length:0;
+}
+function submitExam(){
+  const {key,L}=window.__cur, fb=document.getElementById("exfb");
+  const idx=L.ex.map((e,i)=>e.hw?-1:i).filter(i=>i>=0);
+  const empty=idx.filter(i=>readAns(L.ex[i],i).some(v=>v===""));
+  if(empty.length){ fb.className="fb no"; fb.textContent=`Ще не виконані завдання: ${empty.map(i=>i+1).join(", ")}. Заверши їх 🙂`; return; }
+  if(!confirm("Перевірити роботу? Після перевірки змінити відповіді вже не можна.")) return;
+  const before=starsEarned(), r=rec(key);
+  const pts=idx.map(i=>gradeEx(L.ex[i],i,false));
+  const total=pts.reduce((a,b)=>a+b,0);
+  const grade=Math.max(1,Math.round(total/idx.length*12));
+  r.ans={}; idx.forEach(i=>r.ans[i]=readAns(L.ex[i],i));
+  r.exam={grade, full:pts.filter(x=>x===1).length, of:idx.length, date:new Date().toLocaleDateString("uk-UA")};
+  r.done=true; r.date=r.exam.date; save(); award(before); route(); 
+  setTimeout(()=>{ const c=document.getElementById("exres"); if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); },100);
+}
+function examResult(x){
+  const l=levelOf(x.grade);
+  return `<div class="grade"><div class="gnum">${x.grade}<small>/12</small></div><div><div class="glev">${l[2]} ${l[1]} рівень</div><div>Повністю правильно: <b>${x.full} з ${x.of}</b> завдань</div><div>Зароблено: <b>⭐ ${x.grade}</b></div></div></div>
+   <p>${l[3]}</p><p class="gnote">🟢 зелене — правильно, 🔴 червоне — помилка. Не забудь надіслати учительці звіт!</p>`;
+}
+function paintExam(L,r){
+  L.ex.forEach((e,i)=>{ if(e.hw) return; const a=(r.ans||{})[i]||[];
+    if(e.type==="choice"||e.type==="tf"){ const b=document.querySelector(`#ex${i} .opt[data-v="${a[0]}"]`); if(b) b.classList.add("sel"); }
+    else exInputs(i).forEach((el,j)=>{ if(el.tagName==="SPAN") el.textContent=a[j]||""; else el.value=a[j]||""; });
+    gradeEx(e,i,true);
+    document.querySelectorAll(`#ex${i} .opt, #ex${i} .ans, #ex${i} .rk`).forEach(el=>{ el.disabled=true; if(el.tagName==="SPAN") el.style.pointerEvents="none"; });
+  });
+}
 function renderEx(e,i){
   let h=`<div class="q">${e.q}</div>`;
   if(e.text) h+=`<div class="read">${e.text}</div>`;
@@ -2145,6 +2209,7 @@ function report(){
   const lines=["Звіт Поліни 📚"];
   WEEKS.forEach(w=>DAYS.forEach(d=>d.subj.forEach(s=>{
     const k=`${w}-${d.id}-${s}`, L=LESSONS[k], r=store[k]; if(!L||!r) return;
+    if(L.exam){ if(r.exam) lines.push(`Тиждень ${w}, ${d.name} — ${SUBJ[s].name}: ${L.topic} · оцінка ${r.exam.grade}/12, ${levelOf(r.exam.grade)[1].toLowerCase()} рівень (повністю правильно ${r.exam.full} з ${r.exam.of})`); return; }
     if(L.party){ if(r.done) lines.push(`Тиждень ${w}, ${d.name} — ${SUBJ[s].name}: ${L.topic} · потанцювала 💃`); return; }
     const idx=L.ex.map((e,i)=>e.hw?-1:i).filter(i=>i>=0), hwi=L.ex.map((e,i)=>e.hw?i:-1).filter(i=>i>=0);
     const solved=idx.filter(i=>r.ex[i]&&r.ex[i].ok).length;
