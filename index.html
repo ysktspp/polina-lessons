@@ -155,6 +155,18 @@ main{padding-bottom:90px}
 
 .nsent{display:block;font-weight:700;margin:10px 0 4px;color:#333}
 .nsent b{color:#d81b60;background:#ffe3ef;padding:1px 6px;border-radius:6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+b.hl{color:#d81b60;background:#ffe3ef;padding:1px 6px;border-radius:6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+svg.prep{display:block;width:150px;max-width:100%;height:auto}
+.preps{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin:10px 0}
+.preps figure{margin:0;background:#fff;border:1px solid #b9ebe5;border-radius:14px;padding:8px;text-align:center;font-size:15px;line-height:1.35}
+.preps svg.prep{margin:0 auto 6px}
+.vid{margin:12px 0}.vid .vbox{position:relative;aspect-ratio:16/9;background:#222;border-radius:14px;overflow:hidden}
+.vid.tall .vbox{aspect-ratio:9/16;max-width:300px;margin:0 auto}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid figcaption{font-size:15px;font-weight:700;margin-top:6px;text-align:center}.vid a{color:var(--accent);font-size:14px}
+.dpic{max-width:330px;margin:0 auto;border:2px solid var(--line);border-radius:20px;overflow:hidden}.dpic svg{display:block;width:100%;height:auto}
+.dstep{text-align:center;min-height:104px;margin:10px auto;max-width:460px}
+.dnav{display:flex;gap:10px;justify-content:center}.dnav .btn{min-height:48px;min-width:120px}.dnav .btn:disabled{opacity:.4;cursor:default}
 .intro{background:linear-gradient(160deg,#fff 0%,#fff6fa 100%);border-color:#ffc6de}
 .bio{display:flex;flex-direction:column;gap:12px;align-items:center;margin:6px 0 14px}
 .bio-badge{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(135deg,#e6faf7,#ffe6f1);border-radius:20px;padding:14px 22px}
@@ -218,6 +230,79 @@ const MONTHS = ["січня","лютого","березня","квітня","т�
 function dayDate(w,i){ const s=WEEK_START[w]; if(!s) return null; const d=new Date(s[0],s[1]-1,s[2]+i); return d; }
 function fmt(d){ return d.getDate()+" "+MONTHS[d.getMonth()]; }
 function weekRange(w){ const a=dayDate(w,0), b=dayDate(w,daysOf(w).length-1); if(!a) return ""; return a.getMonth()===b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MONTHS[b.getMonth()]}` : `${fmt(a)} – ${fmt(b)}`; }
+
+/* ===== Малюнки до англійської: стрілка показує рух ===== */
+function prep(kind,obj){
+  const id="pa-"+kind+"-"+(obj.length<8?[...obj].map(c=>c.codePointAt(0)).join(""):obj);
+  const flat=obj==="river"?["#8fd3f4","#5bb6e2"]:["#b9bcc6","#ffffff"];
+  const band=`<rect y="34" width="150" height="34" fill="${flat[0]}"/><path d="M4 51H146" stroke="${flat[1]}" stroke-width="3" stroke-dasharray="12 9"/>`;
+  const arr=d=>`<path d="${d}" fill="none" stroke="#e0245e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#${id})"/>`;
+  const em=(x,y,s,o=obj)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${o}</text>`;
+  const body={
+    along: band+arr("M12 51H124"),
+    across: band+arr("M75 94V18"),
+    past: em(75,54,42)+arr("M10 80H126"),
+    around: em(75,66,38)+arr("M62 84A40 34 0 1 1 96 80"),
+    through: em(38,42,32)+em(76,42,32)+em(114,42,32)+arr("M8 56H128")+em(38,96,32)+em(76,96,32)+em(114,96,32)
+  }[kind];
+  return `<svg class="prep" viewBox="0 0 150 102" role="img" aria-label="Малюнок зі стрілкою"><defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0245e"/></marker></defs><rect width="150" height="102" rx="12" fill="#eef8e8"/>${body}</svg>`;
+}
+/* ===== Відео з YouTube ===== */
+function yt(id,title,tall){
+  return `<figure class="vid ${tall?"tall":""}"><div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${title}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><figcaption>${title}<br><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">▶ Не вмикається? Відкрий на YouTube</a></figcaption></figure>`;
+}
+/* ===== Поетапне малювання: звіздар ===== */
+const DRAW_STEPS=[
+  ["Голова","Ліворуч на аркуші, трохи вище середини, намалюй коло. Праворуч залиш місце для великої зірки!"],
+  ["Шапка","Над колом намалюй вузьку смужку — хутряний край шапки, а на ній — високу округлу шапку."],
+  ["Кожушок","Під головою намалюй кожушок: угорі вузький, донизу ширший."],
+  ["Ноги й чобітки","Намалюй дві ноги, а під ними — чобітки."],
+  ["Руки","Одна рука опущена вниз. Друга піднята вбік — нею звіздар триматиме зірку. На кінцях рук — рукавички-кружечки."],
+  ["Палиця і коло","Проведи довгу пряму палицю через рукавичку піднятої руки. Угорі на палиці намалюй коло — це середина зірки."],
+  ["Промені зірки","Домалюй навколо кола чотири великі трикутники: угорі, внизу, ліворуч і праворуч. А між ними — чотири менші. Вийшло вісім променів!"],
+  ["Обличчя й прикраси","Намалюй очі, носик, усмішку. Додай пояс, візерунок на кожушку, стрічки на зірці й сніжинки."],
+  ["Розфарбуй!","Зірку зроби жовтою або золотою, стрічки — різнокольоровими. Кожушок і шапку розфарбуй, як тобі подобається!"]
+];
+function starman(step){
+  const col=step===9, P="#e0245e", K="#3a3642";
+  const g=(n,fill,html,sw=3)=> step<n?"":`<g stroke="${col?K:(n===step?P:K)}" stroke-width="${sw}" fill="${col?fill:"#fff"}" stroke-linejoin="round" stroke-linecap="round">${html}</g>`;
+  const cx=222, cy=84, pt=(a,r)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1)).join(" ");
+  const ray=(a,r,w)=>`<path d="M${pt(a-w,24)} L${pt(a,r)} L${pt(a+w,24)} Z"/>`;
+  let s=`<svg viewBox="0 0 310 390" role="img" aria-label="Крок ${step}: ${DRAW_STEPS[step-1][0]}"><rect width="310" height="390" rx="18" fill="${col?"#26346e":"#fff"}"/>`;
+  if(col) s+=`<path d="M0 340 Q80 318 160 338 T310 332 V372 Q310 390 292 390 H18 Q0 390 0 372 Z" fill="#fff"/>`;
+  s+=g(4,"#5b4a8a",`<path d="M92 270H112V326H92Z"/><path d="M124 270H144V326H124Z"/>`);
+  s+=g(4,"#8a4b2a",`<path d="M92 318H112V346H76Q76 332 92 332Z"/><path d="M124 318H144V332Q160 332 160 346H124Z"/>`);
+  s+=g(5,"#c8443f",`<path d="M98 164L62 222L78 232L104 200Z"/><path d="M138 162L212 194L204 212L136 194Z"/>`);
+  s+=g(3,"#c8443f",`<path d="M100 154H136L164 276H72Z"/>`);
+  s+=g(6,"#8a5a36",`<path d="M218 106H226V340H218Z"/>`,2.5);
+  s+=g(5,"#2cc9b8",`<circle cx="68" cy="232" r="12"/><circle cx="220" cy="206" r="13"/>`);
+  s+=g(8,"none",`<path d="M210 142Q196 160 204 178" stroke="${col?"#ff7eb6":""}"/><path d="M234 142Q250 160 240 182" stroke="${col?"#2cc9b8":""}"/><path d="M244 134Q266 150 258 172" stroke="${col?"#ffd34d":""}"/>`.replace(/ stroke=""/g,""),col?5:3).replace('fill="#fff"','fill="none"');
+  s+=g(7,"#ffd34d",[45,135,225,315].map(a=>ray(a,48,17)).join("")+[0,90,180,270].map(a=>ray(a,66,26)).join(""));
+  s+=g(6,"#ff8a3d",`<circle cx="${cx}" cy="${cy}" r="24"/>`);
+  s+=g(1,"#f6d2b8",`<circle cx="118" cy="122" r="35"/>`);
+  s+=g(2,"#4a7c59",`<path d="M88 94Q86 48 118 46Q150 48 148 94Z"/>`);
+  s+=g(2,"#f3ead9",`<rect x="80" y="88" width="76" height="17" rx="8"/>`);
+  if(step>=8){ const c=col?K:(step===8?P:K);
+    s+=`<g fill="${c}"><circle cx="106" cy="122" r="3.5"/><circle cx="130" cy="122" r="3.5"/></g><g fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"><path d="M118 127v5"/><path d="M106 139Q118 150 130 139"/></g>`;
+    if(col) s+=`<circle cx="97" cy="134" r="6" fill="#ff9fb0" opacity=".8"/><circle cx="139" cy="134" r="6" fill="#ff9fb0" opacity=".8"/>`;
+    s+=`<path d="M90 206L146 206L149 220L86 220Z" fill="${col?"#ffd34d":"#fff"}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;
+    s+=`<path d="M80 258l9 -9 9 9 9 -9 9 9 9 -9 9 9 9 -9 9 9 6 -6" fill="none" stroke="${col?"#fff":c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s+=`<path d="${[0,45,90,135].map(a=>`M${pt(a,13)}L${pt(a+180,13)}`).join("")}" stroke="${col?"#fff":c}" stroke-width="3" stroke-linecap="round"/>`;
+    s+=[[30,60],[48,150],[28,270],[280,220],[278,30],[186,290],[266,300],[170,24]].map(([x,y])=>`<path d="M${x-7} ${y}h14M${x-4} ${y-6}l8 12M${x+4} ${y-6}l-8 12" stroke="${col?"#fff":c}" stroke-width="2" stroke-linecap="round"/>`).join("");
+  }
+  return s+`</svg>`;
+}
+let drawStep=1;
+function drawCard(){
+  const n=DRAW_STEPS.length, [t,d]=DRAW_STEPS[drawStep-1];
+  return `<h3>🎨 Намалюй звіздаря із зіркою</h3>
+   <p>Візьми аркуш паперу, олівець, гумку й кольорові олівці. Малюй крок за кроком: <b style="color:#e0245e">нове</b> на кожному кроці показано рожевим.</p>
+   <div class="dpic">${starman(drawStep)}</div>
+   <p class="dstep"><b>Крок ${drawStep} з ${n}. ${t}</b><br>${d}</p>
+   <div class="dnav"><button class="btn ghost" ${drawStep===1?"disabled":""} onclick="goDraw(-1)">← Назад</button><button class="btn" ${drawStep===n?"disabled":""} onclick="goDraw(1)">Далі →</button></div>
+   <div class="viber">📸 <span>Готово? Сфотографуй малюнок і надішли вчительці у Viber!</span></div>`;
+}
+function goDraw(k){ drawStep=Math.min(DRAW_STEPS.length,Math.max(1,drawStep+k)); const c=document.getElementById("drawCard"); if(c) c.innerHTML=drawCard(); }
 
 /* ================= УРОКИ =================
    Ключ: "тиждень-день-предмет".
@@ -1617,6 +1702,158 @@ const LESSONS = {
   ],
   hw:"Сьогодні п'ятниця — домашнього завдання немає 🙂"
 },
+"3-tue-math":{
+  topic:"Повторюємо все, що вивчили",
+  src:"Підручник: «Перевіряємо, що вміємо і знаємо», с. 62–63, 106–107",
+  summary:"Невеличкий урок-повторення: лише <b>6 завдань</b> з різних тем першої частини підручника — великі числа, рівняння, дроби, іменовані числа й задача на рух.",
+  theory:`<ul>
+   <li><b>Скільки всього сотень у числі?</b> Закрий дві останні цифри: у числі 34 827 лишається <b>348</b> сотень.</li>
+   <li><b>Письмове обчислення:</b> записуй розряд під розрядом і починай з одиниць. Не забувай про «позичені» десятки.</li>
+   <li><b>Рівняння:</b> щоб знайти зменшуване, до різниці <b>додаємо</b> від'ємник; щоб знайти від'ємник, від зменшуваного <b>віднімаємо</b> різницю.</li>
+   <li><b>Частина від числа:</b> число <b>ділимо</b> на кількість частин. <b>Число за його частиною:</b> частину <b>множимо</b> на кількість частин.</li>
+   <li><b>Одиниці:</b> 1 м = 100 см, 1 т = 1000 кг, 1 год = 60 хв.</li>
+   <li><b>Рух:</b> s = v · t, &nbsp; v = s : t, &nbsp; t = s : v.</li>
+  </ul>`,
+  ex:[
+    {type:"fill", q:"1. Багатоцифрові числа.",
+     hint:"Якщо в якомусь розряді немає одиниць, там пишемо 0. «Сусіди» числа — на 1 менше і на 1 більше.",
+     lines:["Запиши цифрами: чотириста п'ять тисяч шістдесят — [[405060]]","У числі 56 751 усього сотень: [[567]]","«Сусіди» числа 7400: [[7399]] і [[7401]]"]},
+    {type:"fill", q:"2. Обчисли письмово в зошиті й запиши відповіді.",
+     hint:"Перевір себе: додавання — відніманням, віднімання — додаванням.",
+     lines:["36 478 + 25 364 = [[61842]]","8204 – 3576 = [[4628]]","50 030 – 17 645 = [[32385]]"]},
+    {type:"fill", q:"3. Розв'яжи рівняння.",
+     hint:"У першому рівнянні невідоме зменшуване — додаємо. У другому невідомий від'ємник — віднімаємо.",
+     lines:["х – 2450 = 3780, &nbsp; х = [[6230]]","9000 – х = 4350, &nbsp; х = [[4650]]"]},
+    {type:"fill", q:"4. Дроби та ділення з остачею.",
+     hint:"Знайти частину — ділимо, знайти все число — множимо. Остача завжди менша від дільника.",
+     lines:["1/5 від 450 грн — це [[90]] грн","1/7 числа дорівнює 6. Усе число — [[42]]","38 : 4 = [[9]] (ост. [[2]])"]},
+    {type:"fill", q:"5. Іменовані числа й час.",
+     hint:"47 м — це 46 м і ще 100 см. Коли хвилин більше ніж 60, перетвори їх на години.",
+     lines:["47 м – 35 см = [[46]] м [[65]] см","3 год 40 хв + 2 год 35 хв = [[6]] год [[15]] хв","Сніг почався о 6 год 30 хв, а закінчився о 12 год 50 хв. Він ішов [[6]] год [[20]] хв"]},
+    {type:"fill", q:"6. Задача. Гурт колядників їхав на фестиваль. Спочатку 3 год автобусом зі швидкістю 60 км/год, а потім 2 год поїздом зі швидкістю 90 км/год. Яку відстань подолали колядники за весь час?",
+     hint:"Знайди окремо відстань автобусом і поїздом: s = v · t. Потім додай.",
+     lines:["Автобусом проїхали [[180]] км","Поїздом проїхали [[180]] км","Усього проїхали [[360]] км"]}
+  ],
+  hw:"Сьогодні домашнього завдання немає 🙂"
+},
+"3-tue-ukr":{
+  topic:"Діагностувальна робота «Іменник»",
+  src:"Розділ «Іменник», с. 90–127",
+  summary:"Сьогодні — діагностувальна робота з теми «Іменник»: рід, відмінки й закінчення іменників. Лише 8 завдань. Ти вже багато тренувалася — у тебе все вийде! 💪",
+  theory:`<p>Перед роботою можеш ще раз переглянути таблицю відмінків: <a href="#w3-mon-ukr">урок «Що я знаю, умію» →</a></p>
+  <p>Під час роботи таблицю не відкривай — спробуй усе сама 🙂</p>`,
+  test:`✔ Працюй <b>самостійно</b>, не поспішай, уважно читай кожне завдання.<br>
+   ✔ <b>Завдання 1–5</b> — тестові: обери одну правильну відповідь.<br>
+   ✔ <b>Завдання 6–7</b> — впиши назву відмінка повністю, наприклад: <i>родовий</i>.<br>
+   ✔ <b>Завдання 8</b> — постав слово в потрібному відмінку й упиши його.<br><br>
+   Виконай <b>усі</b> завдання, а потім натисни кнопку <b>«Перевірити роботу»</b> внизу. Перевірити можна лише <b>один раз</b>, тож перед цим уважно переглянь свої відповіді.<br>
+   Після перевірки ти отримаєш оцінку — і стільки ж зірочок ⭐`,
+  exTitle:"Завдання", exam:true,
+  ex:[
+    {type:"choice", q:"1. У якому рядку всі слова — іменники?",
+     options:["радіти, сміливий, біг","радісний, сміливість, бігти","радість, сміливість, біг","радісно, сміливо, бігом"], answer:2},
+    {type:"choice", q:"2. Вибери іменник середнього роду.",
+     options:["мороз","свято","завірюха","сіль"], answer:1},
+    {type:"choice", q:"3. У якому реченні виділений іменник ужито в родовому відмінку?",
+     options:["Ми прикрасили <b class='hl'>ялинку</b>.","Вогники сяють на <b class='hl'>ялинці</b>.","Діти милуються <b class='hl'>ялинкою</b>.","Подарунки лежать біля <b class='hl'>ялинки</b>."], answer:3},
+    {type:"choice", q:"4. Де закінчення іменника в орудному відмінку написано правильно?",
+     options:["їхати трамваєм","малювати олівцом","пригостити грушою","розмовляти з лікаром"], answer:0},
+    {type:"choice", q:"5. У якому рядку всі іменники стоять у кличному відмінку?",
+     options:["Олег, Поліна, Андрій","Олегові, Поліні, Андрієві","Олеже, Поліно, Андрію","Олега, Поліну, Андрія"], answer:2},
+    {type:"fill", q:"6. Визнач відмінок виділених іменників. Упиши назву відмінка.",
+     lines:["подарував <b class='hl'>сестрі</b> — [[давальний|давальний відмінок|д|д. в.|д.в.]]","чай без <b class='hl'>цукру</b> — [[родовий|родовий відмінок|р|р. в.|р.в.]]","малюю <b class='hl'>фарбою</b> — [[орудний|орудний відмінок|о|о. в.|о.в.|ор. в.|ор.в.]]","лежить на <b class='hl'>полиці</b> — [[місцевий|місцевий відмінок|м|м. в.|м.в.]]","побачили <b class='hl'>лисичку</b> — [[знахідний|знахідний відмінок|зн|з|зн. в.|зн.в.|з. в.|з.в.]]","<b class='hl'>Друже</b>, ходімо гуляти! — [[кличний|кличний відмінок|к|к. в.|к.в.|кл. в.|кл.в.]]"]},
+    {type:"fill", q:"7. Прочитай текст. Визнач відмінок кожного виділеного іменника й упиши його назву.",
+     text:`У саду стоїть <b class='hl'>сніговик</b>. Діти зробили йому ніс із <b class='hl'>моркви</b>. Маринка принесла старе <b class='hl'>відро</b>. Воно стало капелюхом! Тепер сніговик усміхається кожному <b class='hl'>хлопчикові</b> і махає <b class='hl'>гілочкою</b>. А на <b class='hl'>паркані</b> сидить здивована синичка.`,
+     lines:["(стоїть) сніговик — [[називний|називний відмінок|н|н. в.|н.в.]]","(ніс із) моркви — [[родовий|родовий відмінок|р|р. в.|р.в.]]","(принесла) відро — [[знахідний|знахідний відмінок|зн|з|зн. в.|зн.в.|з. в.|з.в.]]","(усміхається) хлопчикові — [[давальний|давальний відмінок|д|д. в.|д.в.]]","(махає) гілочкою — [[орудний|орудний відмінок|о|о. в.|о.в.|ор. в.|ор.в.]]","(сидить на) паркані — [[місцевий|місцевий відмінок|м|м. в.|м.в.]]"]},
+    {type:"fill", q:"8. Постав іменник із дужок у потрібному відмінку й упиши його.",
+     lines:["Тримаю ліхтарик у (рука) [[руці]]","Мама пригостила нас (каша) [[кашею]]","Я отримала лист від (друг) [[друга]]","Кіт спить на (поріг) [[порозі]]","Дякую за допомогу (товариш) [[товаришеві|товаришу|товаришові]]","(Софія) [[Софіє]], ходи до нас!"]}
+  ],
+  hw:"Сьогодні домашнього завдання немає 🙂 Після перевірки роботи надішли звіт учительці."
+},
+"3-tue-eng":{
+  topic:"They went through the town. Activity Book",
+  src:"Activity Book: с. 38",
+  summary:"Вчимо слова про місто (castle, bridge…) і маленькі слова, які показують, <b>куди й як ми рухаємося</b>: along, past, across, around, through. Виконай вправи в Activity Book, а потім перевір себе тут.",
+  theory:`<p><b>New words — нові слова</b></p>
+  <table>
+   <tr><th>Word</th><th>Транскрипція</th><th>Переклад</th></tr>
+   <tr><td>🚉<br><b>train station</b></td><td>[ˈtreɪn ˌsteɪʃn]</td><td>залізничний вокзал</td></tr>
+   <tr><td>🛣️<br><b>road</b></td><td>[rəʊd]</td><td>дорога</td></tr>
+   <tr><td>🍎🧺<br><b>market</b></td><td>[ˈmɑːkɪt]</td><td>ринок</td></tr>
+   <tr><td>🏰<br><b>castle</b></td><td>[ˈkɑːsl]</td><td>замок</td></tr>
+   <tr><td>🌉<br><b>bridge</b></td><td>[brɪdʒ]</td><td>міст</td></tr>
+   <tr><td>🏨<br><b>hotel</b></td><td>[həʊˈtel]</td><td>готель</td></tr>
+  </table>
+  <p>💡 У слові <b>castle</b> букву <b>t</b> не читаємо.</p>
+  <p><b>Learn with Oscar — куди йдемо?</b> Стежка показана червоною стрілкою.</p>
+  <div class="preps">
+   <figure>${prep("along","road")}<figcaption><b>along</b> the road<br>уздовж дороги</figcaption></figure>
+   <figure>${prep("past","🏪")}<figcaption><b>past</b> the shop<br>повз крамницю</figcaption></figure>
+   <figure>${prep("across","road")}<figcaption><b>across</b> the road<br>через дорогу (на інший бік)</figcaption></figure>
+   <figure>${prep("around","🌳")}<figcaption><b>around</b> the tree<br>навколо дерева</figcaption></figure>
+   <figure>${prep("through","🌲")}<figcaption><b>through</b> the forest<br>крізь (через) ліс</figcaption></figure>
+  </div>
+  <p>💡 <b>across</b> чи <b>through</b>? <b>Across</b> — перетинаємо поверхню з одного боку на інший (дорогу, міст, річку). <b>Through</b> — ідемо <u>всередині</u> чогось (ліс, парк, тунель, місто).</p>`,
+  task:`<p>Виконай в <b>Activity Book на с. 38</b> вправи 1, 2 і 3, а потім перевір себе на сайті 👇</p>
+  <ol><li><b>Вправа 1</b> — підпиши цифрами малюнки: знайди потрібне слово.</li><li><b>Вправа 2</b> — встав слова з вправи 1 у речення.</li><li><b>Вправа 3</b> — роздивися, куди веде стрілка, й обведи правильне слово.</li></ol>`,
+  ex:[
+    {type:"select", q:"1. Look and choose. Що це за місце?",
+     hint:"Подивись на таблицю нових слів у «Пригадаймо».",
+     items:[["🏰 —",["hotel","castle","market"],1],["🌉 —",["bridge","road","train station"],0],["🚉 —",["market","hotel","train station"],2],["🏨 —",["castle","hotel","bridge"],1],["🍎🧺 —",["market","road","castle"],0],["🛣️ —",["bridge","train station","road"],2]]},
+    {type:"select", q:"2. Перевір вправу 2 з Activity Book. Яке слово треба вставити в кожне речення?",
+     hint:"Шукай у реченні слово-підказку: fruit — фрукти, stayed — зупинялися, king — король, river — річка, trains — поїзди.",
+     items:[["1. (fruit)",["market","hotel","bridge"],0],["2. (we stayed)",["road","hotel","castle"],1],["3. (King John)",["market","bridge","castle"],2],["4. (to London)",["road","hotel","market"],0],["5. (the river)",["castle","bridge","train station"],1],["6. (not many trains)",["road","market","train station"],2]]},
+    {type:"select", q:"3. Look and choose. Куди веде стрілка?",
+     hint:"along — уздовж, past — повз, across — на інший бік, around — навколо, through — крізь.",
+     items:[[prep("around","🏰"),["past","around","through"],1," the castle"],[prep("across","river"),["across","along","around"],0," the river"],[prep("past","🏨"),["through","across","past"],2," the hotel"],[prep("along","river"),["around","along","across"],1," the river"],[prep("through","🌳"),["through","past","along"],0," the park"]]},
+    {type:"select", q:"4. Complete the story. Oscar the cat goes to the station.",
+     hint:"Прочитай переклад у дужках.",
+     items:[["Oscar walked",["along","around","across"],0," the road. (уздовж дороги)"],["He went",["through","past","around"],1," the market. (повз ринок)"],["He ran",["along","past","across"],2," the bridge. (через міст)"],["He walked",["around","across","through"],0," the castle. (навколо замку)"],["Then he went",["past","through","along"],1," the park. (через парк)"]]},
+    {type:"fill", q:"5. Write. Напиши пропущене слово англійською.",
+     hint:"along, past, across, around, through",
+     lines:["через дорогу — [[across]] the road","навколо дерева — [[around]] the tree","крізь ліс — [[through]] the forest","повз готель — [[past]] the hotel","уздовж річки — [[along]] the river"]}
+  ],
+  hw:"Домашнього завдання немає 🙂 Повтори нові слова з картками 👇",
+  cards:[["🚉 train station","залізничний вокзал"],["🛣️ road","дорога"],["🍎🧺 market","ринок"],["🏰 castle","замок"],["🌉 bridge","міст"],["🏨 hotel","готель"],["along","уздовж"],["past","повз"],["across","через (на інший бік)"],["around","навколо"],["through","крізь, через"]]
+},
+"3-tue-yds":{
+  topic:"Різдво в Україні ⭐",
+  summary:"Сьогодні в школі ми говоримо про Різдво. Дізнайся, як його святкують українці, хто такі колядники, подивись, як колядують діти, а наприкінці намалюй звіздаря із зіркою!",
+  theoryTitle:"✨ Дізнаємося",
+  theory:`<p><b>Коли Різдво?</b> Різдво — одне з найтепліших родинних свят. Більшість українців святкує його <b>25 грудня</b>, а деякі родини за давнішою традицією — 7 січня.</p>
+  <p><b>🌟 Святвечір.</b> Напередодні, 24 грудня, уся родина збирається разом. Вечеряти сідають, коли на небі засяє <b>перша зірка</b>. На стіл ставлять <b>12 пісних страв</b>: борщ, вареники, рибу, голубці, узвар… А найголовніша — <b>кутя</b>: зварена пшениця з медом, маком і горіхами.</p>
+  <p><b>🌾 Дідух.</b> Задовго до ялинки українці прикрашали оселю <b>дідухом</b> — ошатним снопом із колосків. Це символ урожаю, достатку і пам'яті про наших предків.</p>
+  <p><b>🎶 Коляда.</b> На Різдво діти й дорослі ходять від хати до хати й співають <b>колядки</b> — величальні пісні, у яких бажають господарям здоров'я, щастя й достатку. А господарі дякують гостинцями: цукерками, горіхами, монетками. У кожного колядника своя роль:</p>
+  <table>
+   <tr><th>Хто</th><th>Що робить</th></tr>
+   <tr><td>⭐ <b>Звіздар</b></td><td>несе велику різдвяну зірку</td></tr>
+   <tr><td>🎤 <b>Береза</b></td><td>ватажок гурту, починає спів</td></tr>
+   <tr><td>🎒 <b>Міхоноша</b></td><td>носить міх (торбу) з гостинцями</td></tr>
+  </table>
+  <p><b>🎭 Вертеп.</b> Це різдвяна вистава. Її показують ляльками в дерев'яній скриньці або розігрують переодягнені актори.</p>
+  <p><b>🔔 Щедрівки.</b> Їх співають на <b>Щедрий вечір</b>, 31 грудня. Найвідоміша — <b>«Щедрик»</b> в обробці композитора <b>Миколи Леонтовича</b>. Її знає весь світ під назвою <i>Carol of the Bells</i>!</p>`,
+  video:`<p>Поглянь, як колядують українські діти. Знайди на відео <b>різдвяну зірку</b> і <b>вишиті сорочки</b> чи хустки!</p>
+  ${yt("tTV-h47bM8w","Школярі співають «Із вертепом діти йдуть колядувати»")}
+  ${yt("BPxtJOiQ9xs","Діти з різдвяними зірками колядують у селі Рихта",true)}
+  <p class="note">Поговори з рідними: які колядки знають вони? Заспівайте одну разом 🎶</p>`,
+  ex:[
+    {type:"select", q:"1. Хто що робить у гурті колядників?",
+     hint:"Звіздар — від слова «звізда» (зірка). Міхоноша — «міх носить».",
+     items:[["несе зірку —",["береза","міхоноша","звіздар"],2],["носить торбу з гостинцями —",["міхоноша","звіздар","береза"],0],["починає спів, веде гурт —",["звіздар","береза","міхоноша"],1]]},
+    {type:"choice", q:"2. Що таке дідух?",
+     options:["Святкова страва","Прикрашений сніп із колосків","Різдвяна пісня"], answer:1},
+    {type:"choice", q:"3. Коли родина сідає за святвечірній стіл?",
+     options:["Коли зійде сонце","Опівдні","Коли на небі з'явиться перша зірка"], answer:2},
+    {type:"select", q:"4. Правда чи неправда?",
+     hint:"Шукай відповіді в розповіді «Дізнаємося».",
+     items:[["На Святвечір готують 12 страв.",["правда","неправда"],0],["Кутю варять із картоплі.",["правда","неправда"],1],["Колядники бажають господарям добра.",["правда","неправда"],0],["Вертеп — це різдвяна вистава.",["правда","неправда"],0],["«Щедрик» написав Тарас Шевченко.",["правда","неправда"],1]]},
+    {type:"fill", q:"5. Упиши пропущені слова.",
+     hint:"Слова для довідки: зірка, кутя, колядки, щедрівки.",
+     lines:["Найголовніша страва Святвечора — [[кутя]]","На Різдво співають [[колядки]]","На Щедрий вечір співають [[щедрівки]]","Звіздар несе велику різдвяну [[зірку|зірка]]"]}
+  ],
+  draw:true,
+  hw:"Домашнього завдання немає 🙂 Якщо захочеш, заспівай рідним колядку!"
+},
 "3-mon-ukr":{
   topic:"Що я знаю, умію. Іменник: число, рід, відмінок",
   src:"Підручник: с. 127",
@@ -2060,8 +2297,9 @@ function lesson(w,did,s){
   if(L.intro) html+=`<div class="card intro">${L.intro}</div>`;
   html+=`<div class="card"><span class="badge" style="background:${S.c}">${S.ic} ${S.name}</span>
     <h2>${L.topic}</h2>${L.src?`<div class="src">📘 ${L.src}</div>`:""}<p>${L.summary}</p>
-    <div class="theory"><b>📖 Пригадаймо</b>${L.theory}</div></div>`;
+    <div class="theory"><b>${L.theoryTitle||"📖 Пригадаймо"}</b>${L.theory}</div></div>`;
   if(L.test) html+=`<div class="card test"><h3>📝 Діагностувальна робота</h3><p>${L.test}</p></div>`;
+  if(L.video) html+=`<div class="card"><h3>🎬 Дивимося і слухаємо</h3>${L.video}</div>`;
   if(L.task) html+=`<div class="card task"><h3>✍️ Головне завдання — у зошиті</h3>${L.task}</div>`;
   let first=true;
   if(mainEx(L).length){
@@ -2070,6 +2308,7 @@ function lesson(w,did,s){
     html+=`</div>`;
     if(L.exam) html+=`<div class="card exres" id="exres">${r.exam?examResult(r.exam):`<p>Виконала всі завдання? Переглянь їх ще раз — і натискай:</p><button class="btn exbtn" onclick="submitExam()">✅ Перевірити роботу</button><div class="fb" id="exfb"></div>`}</div>`;
   }
+  if(L.draw){ drawStep=1; html+=`<div class="card" id="drawCard">${drawCard()}</div>`; }
   html+=`<div class="card hw"><h3>🏠 Домашнє завдання</h3><div>${L.hw}</div>`;
   if(L.cards) html+=`<div class="cards">${L.cards.map(c=>`<button class="fc" onclick="this.classList.toggle('flip')"><span class="f">${c[0]}</span><span class="b">${c[1]}</span></button>`).join("")}</div>`;
   first=true;
