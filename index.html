@@ -2346,7 +2346,7 @@ function gradeEx(e,i,paint){
   els.forEach(el=>{
     let right;
     if(el.tagName==="SELECT"){ const j=+el.id.split("_")[1]; right=el.value!==""&&+el.value===e.items[j][2]; }
-    else { const alts=el.dataset.a.split("|"); right=!!el.value&&alts.some(a=>norm(el.value,isRoman(a))===norm(a,isRoman(a))); }
+    else { const alts=el.dataset.a.split("|"); right=!!el.value&&alts.some(a=>same(el.value,a)); }
     if(paint){ el.classList.remove("right","wrong"); el.classList.add(right?"right":"wrong"); }
     if(right) ok++;
   });
@@ -2409,6 +2409,9 @@ function norm(s,roman){
   if(/^[\d ]+$/.test(s)) s=s.replace(/ /g,"");
   return s;
 }
+/* для слів (відмінки тощо): крапки й пробіли не важливі — «д.в.», «д. в», «дв» однаково правильні */
+const squash=t=>norm(t,false).replace(/[.\s]/g,"");
+function same(v,a){ if(!v) return false; if(norm(v,isRoman(a))===norm(a,isRoman(a))) return true; return /[а-яіїєґ]/i.test(a)&&squash(v)===squash(a); }
 const isRoman=a=>/^[ivxlcdm]+$/i.test(a);
 
 function check(i){
@@ -2425,7 +2428,7 @@ function check(i){
       if(!el.value){empty=true;return;}
       let right;
       if(el.tagName==="SELECT"){ const j=+el.id.split("_")[1]; right=+el.value===e.items[j][2]; }
-      else { const alts=el.dataset.a.split("|"); right=alts.some(a=>norm(el.value,isRoman(a))===norm(a,isRoman(a))); }
+      else { const alts=el.dataset.a.split("|"); right=alts.some(a=>same(el.value,a)); }
       el.classList.remove("right","wrong"); el.classList.add(right?"right":"wrong"); if(!right) ok=false;
     });
   }
